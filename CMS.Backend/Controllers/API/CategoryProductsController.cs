@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using CMS.Data;
 using CMS.Data.Entitis;
 using System.Linq;
@@ -6,11 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.API
 {
-    // 1. SỬA ĐƯỜNG DẪN: Viết cố định là "api/CategoryProducts" để giữ nguyên URL gọi API của bạn
     [Route("api/CategoryProducts")]
     [ApiController]
-    // 2. ĐỔI TÊN CLASS: Đổi từ CategoryProductsController thành CategoryProductsApiController
-    // Điều này giúp hệ thống phân biệt được đâu là API, đâu là Giao diện Web
     public class CategoryProductsApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;

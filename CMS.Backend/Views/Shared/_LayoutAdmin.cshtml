@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -55,8 +55,11 @@
                     <a asp-controller="OrderDetails" asp-action="Index"><i class="bi bi-receipt me-2"></i> Chi tiết đơn hàng</a>
                     <a asp-controller="Customers" asp-action="Index"><i class="bi bi-person-badge me-2"></i> Khách hàng</a>
 
-                    <h6 class="text-muted ps-3 mt-3 text-uppercase small fw-bold">Hệ thống</h6>
-                    <a asp-controller="User" asp-action="Index"><i class="bi bi-people me-2"></i> Quản lý Thành viên</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <h6 class="text-muted ps-3 mt-3 text-uppercase small fw-bold">Hệ thống</h6>
+                        <a asp-controller="User" asp-action="Index"><i class="bi bi-people me-2"></i> Quản lý Thành viên</a>
+                    }
                 </div>
             </div>
 

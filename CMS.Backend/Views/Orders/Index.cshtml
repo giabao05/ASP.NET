@@ -1,0 +1,66 @@
+@model IEnumerable<CMS.Data.Entitis.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Danh sách đơn hàng</h1>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th>Ghi chú</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@(item.Customer?.FullName ?? "Khách lẻ")</td>
+                        <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @switch (item.Status)
+                            {
+                                case 0:
+                                    <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                                    break;
+                                case 1:
+
+                                    <span class="badge bg-primary">Đang giao</span>
+                                    break;
+                                case 2:
+
+                                    <span class="badge bg-success">Đã xong</span>
+                                    break;
+                                default:
+
+                                    <span class="badge bg-secondary">Khác</span>
+                                    break;
+                            }
+                        </td>
+                        <td>@item.Notes</td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info me-1" title="Xem chi tiết & In Hóa đơn"><i class="bi bi-printer"></i> In HĐ</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Cập nhật trạng thái">Sửa</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">Không có đơn hàng nào được tìm thấy.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

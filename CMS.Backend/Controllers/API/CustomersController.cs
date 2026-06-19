@@ -1,17 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using CMS.Data;
 using CMS.Data.Entitis;
 using System.Linq;
 
 namespace CMS.Backend.Controllers.API
 {
-    [Route("api/[controller]")]
+    [Route("api/Customers")]
     [ApiController]
-    public class CustomersController : ControllerBase
+    public class CustomersApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
 
-        public CustomersController(ApplicationDbContext context)
+        public CustomersApiController(ApplicationDbContext context)
         {
             _context = context;
         }

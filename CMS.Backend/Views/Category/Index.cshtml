@@ -5,7 +5,7 @@
 }
 
 <div class="container mt-4">
-    <h2 class="mb-4">DANH SÁCH DANH MỤC (DỮ LIỆU THẬT LẤY TỪ DATABASE)</h2>
+    <h2 class="mb-4">DANH SÁCH DANH MỤC</h2>
 
     <div class="mb-3">
         <a asp-controller="Category" asp-action="Create" class="btn btn-success">
@@ -13,13 +13,13 @@
         </a>
     </div>
 
-    <table class="table table-bordered table-hover">
+    <table class="table table-bordered table-hover align-middle">
         <thead class="table-light">
             <tr>
-                <th>ID</th>
+                <th style="width: 100px;">Hình ảnh</th>
                 <th>Tên danh mục</th>
                 <th>Mô tả</th>
-                <th>Thao tác</th>
+                <th style="width: 180px;">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -28,12 +28,21 @@
                 foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.Id</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.Name"
+                                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;" />
+                            }
+                            else
+                            {
+                                <div class="bg-light text-center" style="width: 60px; height: 60px; line-height: 60px; border-radius: 5px; font-size: 10px;">No</div>
+                            }
+                        </td>
                         <td>@item.Name</td>
                         <td>@item.Description</td>
                         <td>
                             <a asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
-
                             <form asp-controller="Category" asp-action="Delete" asp-route-id="@item.Id" method="post"
                                   style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa?');">
                                 <button type="submit" class="btn btn-danger btn-sm">Xóa</button>

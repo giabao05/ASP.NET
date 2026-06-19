@@ -1,29 +1,55 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using CMS.Data;
 using CMS.Data.Entitis;
 using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.API
 {
-    [Route("api/[controller]")]
+    [Route("api/Products")]
     [ApiController]
-    public class ProductsController : ControllerBase
+    public class ProductsApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
 
-        public ProductsController(ApplicationDbContext context)
+        public ProductsApiController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // GET: api/ApiProducts - Lấy toàn bộ sản phẩm
+        // GET: api/Products - Lấy danh sách sản phẩm có phân trang và tìm kiếm
         [HttpGet]
-        public IActionResult GetAll()
+        public IActionResult GetAll([FromQuery] string search = "", [FromQuery] int page = 1, [FromQuery] int limit = 8)
         {
-            var products = _context.Products
+            var query = _context.Products
                 .Include(p => p.CategoryProduct)
+                .AsQueryable();
+
+            // Tìm kiếm theo tên hoặc mô tả
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(p => p.Name.Contains(search) || (p.Description != null && p.Description.Contains(search)));
+            }
+
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling(totalItems / (double)limit);
+
+            var products = query
+                .OrderByDescending(p => p.Id)
+                .Skip((page - 1) * limit)
+                .Take(limit)
                 .ToList();
-            return Ok(products);
+
+            return Ok(new 
+            {
+                items = products,
+                pagination = new 
+                {
+                    totalItems = totalItems,
+                    totalPages = totalPages,
+                    currentPage = page,
+                    pageSize = limit
+                }
+            });
         }
 
         // GET: api/ApiProducts/{id}

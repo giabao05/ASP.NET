@@ -1,4 +1,4 @@
-﻿@model IEnumerable<CMS.Data.Entitis.Product>
+@model IEnumerable<CMS.Data.Entitis.Product>
 @{
     ViewData["Title"] = "Quản lý sản phẩm";
 }
@@ -53,7 +53,8 @@
                         <a asp-controller="Products" asp-action="Edit" asp-route-id="@item.Id"
                            class="btn btn-sm btn-warning">Sửa</a>
                         <a asp-controller="Products" asp-action="Delete" asp-route-id="@item.Id"
-                           class="btn btn-sm btn-danger">Xóa</a>
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không? Tất cả dữ liệu liên quan sẽ bị xóa vĩnh viễn!');">Xóa</a>
                     </td>
                 </tr>
             }

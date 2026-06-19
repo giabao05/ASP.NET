@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.CategoryProduct
+@model CMS.Data.Entitis.CategoryProduct
 
 @{
     ViewData["Title"] = "Thêm danh mục mới";
@@ -15,7 +15,7 @@
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
             @* Chỉ định rõ Controller và Action để ép buộc chạy về trang giao diện *@
-            <form asp-controller="CategoryProducts" asp-action="Create" method="post">
+            <form asp-controller="CategoryProducts" asp-action="Create" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
 
                 <div class="mb-3">
@@ -28,6 +28,19 @@
                     <label asp-for="Description" class="form-label fw-bold">Mô tả danh mục</label>
                     <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả chi tiết về danh mục này..."></textarea>
                     <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ảnh danh mục</label>
+                    <label class="form-label text-muted small d-block">Chọn hình ảnh từ máy tính</label>
+                    <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" />
+                    <small class="text-muted">Hỗ trợ: jpg, png, gif, webp</small>
+
+                    <div id="imagePreview" class="mt-2" style="display:none;">
+                        <p class="text-muted small mb-1">Xem trước:</p>
+                        <img id="previewImg" src="#" alt="Xem trước ảnh"
+                             style="max-height:200px; border-radius:8px; border:1px solid #ddd; object-fit:cover;" />
+                    </div>
                 </div>
 
                 <div class="d-flex gap-2 pt-2 border-top">
@@ -48,4 +61,20 @@
         // Kích hoạt kiểm tra lỗi bảo mật dữ liệu ngay trên trình duyệt trước khi bấm Lưu
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        document.getElementById('ImageFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    document.getElementById('previewImg').src = evt.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+    </script>
 }

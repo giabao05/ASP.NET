@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
 using CMS.Data;
 using CMS.Data.Entitis;
 using System.Linq;
@@ -9,10 +10,12 @@ namespace CMS.Backend.Controllers
     public class CategoryProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _env;
 
-        public CategoryProductsController(ApplicationDbContext context)
+        public CategoryProductsController(ApplicationDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
 
         // 1. GET: Danh sách
@@ -27,12 +30,32 @@ namespace CMS.Backend.Controllers
         // 3. POST: Xử lý lưu dữ liệu
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create([Bind("Name,Description")] CategoryProduct category)
+        public async Task<IActionResult> Create(CategoryProduct category, IFormFile? ImageFile)
         {
+            ModelState.Remove("Products");
+            ModelState.Remove("ImageUrl");
+
             if (!ModelState.IsValid) return View(category);
 
+            // Xử lý upload ảnh từ máy tính
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "category-products");
+                Directory.CreateDirectory(uploadsFolder);
+
+                var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await ImageFile.CopyToAsync(stream);
+                }
+
+                category.ImageUrl = "/images/category-products/" + uniqueFileName;
+            }
+
             _context.CategoryProducts.Add(category);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             TempData["Success"] = "Thêm danh mục thành công!";
             return RedirectToAction(nameof(Index));
@@ -49,9 +72,12 @@ namespace CMS.Backend.Controllers
         // 5. POST: Lưu thay đổi
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, [Bind("Id,Name,Description")] CategoryProduct category)
+        public async Task<IActionResult> Edit(int id, CategoryProduct category, IFormFile? ImageFile)
         {
             if (id != category.Id) return NotFound();
+
+            ModelState.Remove("Products");
+            ModelState.Remove("ImageUrl");
 
             if (!ModelState.IsValid) return View(category);
 
@@ -61,7 +87,25 @@ namespace CMS.Backend.Controllers
             existingCategory.Name = category.Name;
             existingCategory.Description = category.Description;
 
-            _context.SaveChanges();
+            // Xử lý upload ảnh mới từ máy tính (nếu có)
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "category-products");
+                Directory.CreateDirectory(uploadsFolder);
+
+                var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await ImageFile.CopyToAsync(stream);
+                }
+
+                existingCategory.ImageUrl = "/images/category-products/" + uniqueFileName;
+            }
+            // Nếu không chọn file mới → giữ nguyên ảnh cũ trong DB
+
+            await _context.SaveChangesAsync();
             TempData["Success"] = "Cập nhật danh mục thành công!";
             return RedirectToAction(nameof(Index));
         }
