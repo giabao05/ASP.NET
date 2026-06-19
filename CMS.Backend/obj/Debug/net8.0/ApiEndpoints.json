@@ -1,5 +1,37 @@
 [
   {
+    "ContainingType": "CMS.Backend.Controllers.API.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/Auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CMS.Backend.Controllers.API.AuthController\u002BLoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CMS.Backend.Controllers.API.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/Auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CMS.Backend.Controllers.API.AuthController\u002BRegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "CMS.Backend.Controllers.API.CategoriesController",
     "Method": "GetAll",
     "RelativePath": "api/Categories",
@@ -142,7 +174,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.CustomersController",
+    "ContainingType": "CMS.Backend.Controllers.API.CustomersApiController",
     "Method": "GetAll",
     "RelativePath": "api/Customers",
     "HttpMethod": "GET",
@@ -152,7 +184,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.CustomersController",
+    "ContainingType": "CMS.Backend.Controllers.API.CustomersApiController",
     "Method": "Create",
     "RelativePath": "api/Customers",
     "HttpMethod": "POST",
@@ -168,7 +200,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.CustomersController",
+    "ContainingType": "CMS.Backend.Controllers.API.CustomersApiController",
     "Method": "GetById",
     "RelativePath": "api/Customers/{id}",
     "HttpMethod": "GET",
@@ -184,7 +216,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.CustomersController",
+    "ContainingType": "CMS.Backend.Controllers.API.CustomersApiController",
     "Method": "Update",
     "RelativePath": "api/Customers/{id}",
     "HttpMethod": "PUT",
@@ -205,7 +237,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.CustomersController",
+    "ContainingType": "CMS.Backend.Controllers.API.CustomersApiController",
     "Method": "Delete",
     "RelativePath": "api/Customers/{id}",
     "HttpMethod": "DELETE",
@@ -221,7 +253,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsApiController",
     "Method": "GetAll",
     "RelativePath": "api/OrderDetails",
     "HttpMethod": "GET",
@@ -231,7 +263,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsApiController",
     "Method": "Create",
     "RelativePath": "api/OrderDetails",
     "HttpMethod": "POST",
@@ -247,7 +279,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsApiController",
     "Method": "GetById",
     "RelativePath": "api/OrderDetails/{id}",
     "HttpMethod": "GET",
@@ -263,7 +295,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrderDetailsApiController",
     "Method": "Delete",
     "RelativePath": "api/OrderDetails/{id}",
     "HttpMethod": "DELETE",
@@ -279,7 +311,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrdersController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
     "Method": "GetAll",
     "RelativePath": "api/Orders",
     "HttpMethod": "GET",
@@ -289,7 +321,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrdersController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
     "Method": "Create",
     "RelativePath": "api/Orders",
     "HttpMethod": "POST",
@@ -297,15 +329,15 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "order",
-        "Type": "CMS.Data.Entitis.Order",
+        "Name": "request",
+        "Type": "CMS.Backend.Controllers.API.OrdersApiController\u002BCreateOrderRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrdersController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
     "Method": "GetById",
     "RelativePath": "api/Orders/{id}",
     "HttpMethod": "GET",
@@ -321,7 +353,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrdersController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
     "Method": "UpdateStatus",
     "RelativePath": "api/Orders/{id}",
     "HttpMethod": "PUT",
@@ -342,10 +374,26 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.OrdersController",
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
     "Method": "Delete",
     "RelativePath": "api/Orders/{id}",
     "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CMS.Backend.Controllers.API.OrdersApiController",
+    "Method": "VnPayCallback",
+    "RelativePath": "api/Orders/{id}/vnpay-callback",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -400,17 +448,33 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.ProductsController",
+    "ContainingType": "CMS.Backend.Controllers.API.ProductsApiController",
     "Method": "GetAll",
     "RelativePath": "api/Products",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "search",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "limit",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.ProductsController",
+    "ContainingType": "CMS.Backend.Controllers.API.ProductsApiController",
     "Method": "Create",
     "RelativePath": "api/Products",
     "HttpMethod": "POST",
@@ -426,7 +490,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.ProductsController",
+    "ContainingType": "CMS.Backend.Controllers.API.ProductsApiController",
     "Method": "GetById",
     "RelativePath": "api/Products/{id}",
     "HttpMethod": "GET",
@@ -442,7 +506,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.ProductsController",
+    "ContainingType": "CMS.Backend.Controllers.API.ProductsApiController",
     "Method": "Update",
     "RelativePath": "api/Products/{id}",
     "HttpMethod": "PUT",
@@ -463,7 +527,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "CMS.Backend.Controllers.API.ProductsController",
+    "ContainingType": "CMS.Backend.Controllers.API.ProductsApiController",
     "Method": "Delete",
     "RelativePath": "api/Products/{id}",
     "HttpMethod": "DELETE",

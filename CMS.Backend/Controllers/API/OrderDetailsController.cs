@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using CMS.Data;
 using CMS.Data.Entitis;
 using System.Linq;
@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.API
 {
-    [Route("api/[controller]")]
+    [Route("api/OrderDetails")]
     [ApiController]
-    public class OrderDetailsController : ControllerBase
+    public class OrderDetailsApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
 
-        public OrderDetailsController(ApplicationDbContext context)
+        public OrderDetailsApiController(ApplicationDbContext context)
         {
             _context = context;
         }

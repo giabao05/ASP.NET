@@ -741,7 +741,6 @@ D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.build.j
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.build.json.cache
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.development.json
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\CMS.Back.83063402.Up2Date
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\CMS.Backend.dll
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\refint\CMS.Backend.dll
@@ -753,3 +752,6 @@ D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\CMS.Backend.MvcApplicationPartsAssemblyInfo.cs
+D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\bin\Debug\net8.0\BCrypt-Net-Next.dll
+D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\ASP.NET\LeGiaBao\ASP.NET\CMS.Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

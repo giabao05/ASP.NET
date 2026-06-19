@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.Category
+@model CMS.Data.Entitis.Category
 
 @{
     ViewData["Title"] = "Chỉnh sửa danh mục";
@@ -10,7 +10,7 @@
             <h4 class="mb-0 fw-bold"><i class="bi bi-pencil-square"></i> CHỈNH SỬA DANH MỤC</h4>
         </div>
         <div class="card-body p-4">
-            <form asp-action="Edit" asp-controller="Category" method="post">
+            <form asp-action="Edit" asp-controller="Category" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
 
                 <input type="hidden" asp-for="Id" />
@@ -27,6 +27,36 @@
                     <span asp-validation-for="Description" class="text-danger small"></span>
                 </div>
 
+                <!-- ==================== ẢNH DANH MỤC ==================== -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ảnh danh mục</label>
+
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="mb-2">
+                            <p class="text-muted small mb-1">Ảnh hiện tại:</p>
+                            <img id="currentImg" src="@Model.ImageUrl" alt="Ảnh hiện tại"
+                                 style="max-width:100%; max-height:200px; border-radius:8px; border:2px solid #dee2e6; object-fit:cover;" />
+                        </div>
+                    }
+                    else
+                    {
+                        <img id="currentImg" src="#" alt=""
+                             style="display:none; max-width:100%; max-height:200px; border-radius:8px; border:2px solid #dee2e6; object-fit:cover;" />
+                        <p id="noImageMsg" class="text-muted small fst-italic">Chưa có ảnh</p>
+                    }
+
+                    <label class="form-label text-muted small mt-2">Chọn hình ảnh mới từ máy tính (nếu muốn thay đổi)</label>
+                    <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" />
+                    <small class="text-muted">Hỗ trợ: jpg, png, gif, webp (tối đa 5MB)</small>
+
+                    <div id="imagePreview" class="mt-2" style="display:none;">
+                        <p class="text-muted small mb-1">Xem trước ảnh mới:</p>
+                        <img id="previewImg" src="#" alt="Xem trước"
+                             style="max-height:180px; border-radius:8px; border:1px solid #dee2e6; object-fit:cover;" />
+                    </div>
+                </div>
+
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end pt-2">
                     <a asp-action="Index" class="btn btn-outline-secondary px-4 me-md-2">Hủy</a>
                     <button type="submit" class="btn btn-warning px-5 fw-bold text-dark">Lưu thay đổi</button>
@@ -40,4 +70,29 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        document.getElementById('ImageFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    // Cập nhật preview ảnh mới
+                    document.getElementById('previewImg').src = evt.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+
+                    // Cập nhật luôn ảnh hiện tại
+                    const currentImg = document.getElementById('currentImg');
+                    currentImg.src = evt.target.result;
+                    currentImg.style.display = 'block';
+
+                    const noMsg = document.getElementById('noImageMsg');
+                    if (noMsg) noMsg.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+    </script>
 }

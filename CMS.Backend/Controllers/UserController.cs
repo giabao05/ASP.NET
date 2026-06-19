@@ -1,9 +1,10 @@
-﻿using CMS.Data;
-using CMS.Data.Entitis; // ✅ ĐÃ SỬA: Thay 'Entitis' thành 'Entities' và xóa dòng lặp để hết lỗi gạch đỏ
-using Microsoft.AspNetCore.Authorization; // Khai báo thư viện bảo mật của Buổi 5
+using CMS.Data;
+using CMS.Data.Entitis;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
+using BCrypt.Net;
 
 namespace CMS.Backend.Controllers
 {
@@ -47,6 +48,9 @@ namespace CMS.Backend.Controllers
 
             if (ModelState.IsValid)
             {
+                // Mã hóa mật khẩu trước khi lưu vào CSDL
+                model.PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.PasswordHash);
+
                 _context.Users.Add(model);
                 _context.SaveChanges();
                 TempData["Success"] = "Thêm thành viên mới thành công!";
@@ -77,14 +81,17 @@ namespace CMS.Backend.Controllers
             // Xử lý logic thay đổi Mật khẩu linh hoạt
             if (!string.IsNullOrEmpty(NewPassword))
             {
-                // Nếu người quản trị nhập mật khẩu mới vào ô "NewPassword" -> lấy mật khẩu mới
-                model.PasswordHash = NewPassword;
+                // Nếu người quản trị nhập mật khẩu mới -> mã hóa mật khẩu mới
+                model.PasswordHash = BCrypt.Net.BCrypt.HashPassword(NewPassword);
             }
             else
             {
-                // Nếu ô mật khẩu mới bỏ trống -> giữ nguyên mật khẩu cũ trong database
+                // Nếu ô mật khẩu mới bỏ trống -> giữ nguyên mật khẩu cũ
                 model.PasswordHash = existingUser.PasswordHash;
             }
+
+            // Loại bỏ lỗi validation cho PasswordHash vì chúng ta đã tự xử lý
+            ModelState.Remove("PasswordHash");
 
             if (ModelState.IsValid)
             {

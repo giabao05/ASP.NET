@@ -22,8 +22,9 @@ namespace CMS.Data.Entitis
         public string Name { get; set; }
         public string? Description { get; set; }
 
-        // THAY ĐỔI DÒNG NÀY:
-        // Thêm dấu ? để cho phép danh sách bài viết là null (trống)
+        // Thêm trường này để lưu đường dẫn ảnh
+        public string? ImageUrl { get; set; }
+
         public virtual ICollection<Post>? Posts { get; set; }
     }
 }

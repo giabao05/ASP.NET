@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.Post
+@model CMS.Data.Entitis.Post
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
     ViewData["Title"] = "Chỉnh sửa bài viết";
@@ -43,24 +43,30 @@
 
                             @if (!string.IsNullOrEmpty(Model.ImageUrl))
                             {
-                                <div class="mb-3">
+                                <div class="mb-2">
                                     <p class="text-muted small mb-1">Ảnh hiện tại:</p>
-                                    <img src="@Model.ImageUrl" alt="Ảnh hiện tại"
-                                         style="max-width: 300px; max-height: 200px; border-radius: 8px; border: 2px solid #ddd;" />
+                                    <img id="currentImg" src="@Model.ImageUrl" alt="Ảnh hiện tại"
+                                         style="max-width: 300px; max-height: 200px; border-radius: 8px; border: 2px solid #ddd; object-fit:cover;" />
                                 </div>
                             }
+                            else
+                            {
+                                <div class="mb-2" id="noImageMsg">
+                                    <p class="text-muted small fst-italic">Chưa có ảnh đại diện</p>
+                                </div>
+                                <img id="currentImg" src="#" alt="" style="display:none; max-width:300px; max-height:200px; border-radius:8px; border:2px solid #ddd; object-fit:cover;" />
+                            }
 
-                            <div class="mb-3">
-                                <label class="form-label">Chọn ảnh mới từ máy tính</label>
-                                <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+                            <div class="mb-2 mt-2">
+                                <label class="form-label text-muted small">Chọn hình ảnh mới từ máy tính (nếu muốn thay đổi)</label>
+                                <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" />
                                 <small class="text-muted">jpg, png, gif, webp (tối đa 5MB)</small>
                             </div>
 
-                            <div class="mb-3">
-                                <label asp-for="ImageUrl" class="form-label">Hoặc dán link ảnh trực tiếp</label>
-                                <input asp-for="ImageUrl" class="form-control"
-                                       placeholder="https://example.com/anh-bai-viet.jpg" />
-                                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <div id="imagePreview" class="mt-2" style="display:none;">
+                                <p class="text-muted small mb-1">Xem trước ảnh mới:</p>
+                                <img id="previewImg" src="#" alt="Xem trước"
+                                     style="max-height:200px; border-radius:8px; border:1px solid #ddd; object-fit:cover;" />
                             </div>
                         </div>
                     </div>
@@ -87,4 +93,30 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        document.getElementById('ImageFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    // Cập nhật ảnh xem trước mới
+                    document.getElementById('previewImg').src = evt.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+
+                    // Cập nhật luôn ảnh hiện tại để người dùng thấy thay đổi
+                    const currentImg = document.getElementById('currentImg');
+                    if (currentImg) {
+                        currentImg.src = evt.target.result;
+                        currentImg.style.display = 'block';
+                    }
+                    const noMsg = document.getElementById('noImageMsg');
+                    if (noMsg) noMsg.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+    </script>
 }

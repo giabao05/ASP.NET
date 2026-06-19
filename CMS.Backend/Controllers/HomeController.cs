@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using CMS.Data; // Bổ sung để nhận diện ApplicationDbContext
 using CMS.Backend.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -22,11 +22,33 @@ namespace CMS.Backend.Controllers
 
         public IActionResult Index()
         {
-            // Bây giờ hệ thống đã hiểu _context là gì, lệnh này sẽ hết lỗi gạch đỏ 100%
-            var categories = _context.Categories.ToList();
+            var currentYear = System.DateTime.Now.Year;
 
-            // Truyền danh sách này vào View
-            return View(categories);
+            var model = new DashboardViewModel
+            {
+                TotalOrders = _context.Orders.Count(),
+                TotalProducts = _context.Products.Count(),
+                TotalCustomers = _context.Customers.Count(),
+                TotalRevenue = _context.OrderDetails.Sum(od => od.Quantity * od.UnitPrice)
+            };
+
+            // Tính doanh thu theo từng tháng trong năm nay
+            var ordersThisYear = _context.Orders
+                .Include(o => o.OrderDetails)
+                .Where(o => o.OrderDate.Year == currentYear)
+                .ToList();
+
+            for (int i = 1; i <= 12; i++)
+            {
+                var revenueMonth = ordersThisYear
+                    .Where(o => o.OrderDate.Month == i)
+                    .SelectMany(o => o.OrderDetails)
+                    .Sum(od => od.Quantity * od.UnitPrice);
+                
+                model.MonthlyRevenue[i - 1] = revenueMonth;
+            }
+
+            return View(model);
         }
 
         public IActionResult Privacy()

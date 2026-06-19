@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.Category
+@model CMS.Data.Entitis.Category
 
 @{
     ViewData["Title"] = "Thêm danh mục mới";
@@ -7,7 +7,7 @@
 <div class="container mt-4" style="max-width: 600px;">
     <h2 class="mb-4 text-primary">THÊM DANH MỤC MỚI</h2>
 
-    <form asp-controller="Category" asp-action="Create" method="post" class="p-4 border rounded shadow-sm bg-light">
+    <form asp-controller="Category" asp-action="Create" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
 
         @Html.AntiForgeryToken()
 
@@ -23,6 +23,23 @@
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
+        <div class="mb-3">
+            <label class="form-label fw-bold">Hình ảnh danh mục:</label>
+
+            <div class="mb-2">
+                <label class="form-label text-muted small">Chọn hình ảnh mới (nếu muốn thay đổi)</label>
+                <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div id="imagePreview" class="mb-2" style="display:none;">
+                <img id="previewImg" src="#" alt="Xem trước ảnh"
+                     style="max-height:180px; border-radius:8px; border:1px solid #dee2e6; object-fit:cover;" />
+            </div>
+
+            <div class="text-muted small mb-1">Hoặc dán link ảnh mới</div>
+            <input asp-for="ImageUrl" class="form-control" placeholder="https://..." id="imageUrlInput" />
+        </div>
+
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-success">Lưu vào hệ thống</button>
             <a asp-controller="Category" asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
@@ -34,4 +51,36 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        // Preview ảnh khi chọn file
+        document.getElementById('ImageFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    document.getElementById('previewImg').src = evt.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+                // Xóa link URL nếu chọn file
+                document.getElementById('imageUrlInput').value = '';
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+
+        // Preview ảnh khi dán link URL
+        document.getElementById('imageUrlInput').addEventListener('input', function () {
+            const url = this.value.trim();
+            if (url) {
+                document.getElementById('previewImg').src = url;
+                document.getElementById('imagePreview').style.display = 'block';
+                // Reset file input nếu nhập URL
+                document.getElementById('ImageFile').value = '';
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+    </script>
 }

@@ -1,83 +1,93 @@
-﻿//using CMS.Data;
-//using Microsoft.EntityFrameworkCore;
-//using Microsoft.AspNetCore.Authentication.Cookies;
-
-//var builder = WebApplication.CreateBuilder(args);
-
-//// 1. Đăng ký Dịch vụ Database
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-//// 2. Cấu hình dịch vụ xác thực Cookie
-//builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-//    .AddCookie(options => {
-//        options.LoginPath = "/Account/Login";
-//        options.AccessDeniedPath = "/Account/AccessDenied";
-//        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-//        options.SlidingExpiration = true;
-//    });
-
-//// 3. Đăng ký dịch vụ cho API & MVC
-//builder.Services.AddControllersWithViews(); // Hỗ trợ cả API Controller và MVC View
-//builder.Services.AddEndpointsApiExplorer(); // Bắt buộc cho Swagger
-//builder.Services.AddSwaggerGen();           // Bắt buộc cho Swagger
-
-//var app = builder.Build();
-
-//// 4. Configure the HTTP request pipeline.
-//if (app.Environment.IsDevelopment())
-//{
-//    app.UseSwagger();
-//    app.UseSwaggerUI();
-//}
-//else
-//{
-//    app.UseExceptionHandler("/Home/Error");
-//    app.UseHsts();
-//}
-
-//app.UseHttpsRedirection();
-//app.UseStaticFiles();
-//app.UseRouting();
-
-//app.UseAuthentication();
-//app.UseAuthorization();
-
-//app.MapControllerRoute(
-//    name: "default",
-//    pattern: "{controller=Home}/{action=Index}/{id?}");
-
-//app.Run();
 using CMS.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Text.Json.Serialization;
+using CMS.Backend;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ==================== ĐĂNG KÝ DỊCH VỤ ====================
+// 1. Đăng ký Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => {
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-        options.SlidingExpiration = true;
+// 2. Cấu hình Authentication chạy song song Cookie và JWT
+builder.Services.AddAuthentication(options =>
+{
+    // Đặt mặc định là Cookie cho các Controller giao diện web (Admin)
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie(options => {
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+    options.SlidingExpiration = true;
+})
+.AddJwtBearer(options =>
+{
+    // Cấu hình giải mã JWT Token cho API
+    var jwtKey = builder.Configuration["Jwt:Key"];
+    var keyBytes = Encoding.UTF8.GetBytes(jwtKey);
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(keyBytes)
+    };
+});
+
+// 3. Cấu hình Controllers và JSON
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
 
-// Quan trọng: Phải có cả 2 dòng này
-builder.Services.AddControllersWithViews();   // Dùng cho MVC (View)
-builder.Services.AddControllers();            // Dùng cho API
+// Cấu hình CORS cho React
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
+// Cấu hình để hỗ trợ các yêu cầu HTTP/HTTPS tốt hơn
+builder.Services.AddAntiforgery(o => o.HeaderName = "XSRF-TOKEN");
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// ==================== PIPELINE ====================
+// Khởi tạo dữ liệu mẫu nếu chưa có
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        DataSeeder.Initialize(services);
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Lỗi xảy ra trong quá trình seed data.");
+    }
+}
+
+// 4. Pipeline (Thứ tự rất quan trọng)
 if (app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage(); // Thêm dòng này để hiện lỗi chi tiết khi Dev
     app.UseSwagger();
     app.UseSwaggerUI();
 }
@@ -90,14 +100,19 @@ else
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+// Kích hoạt CORS (phải đặt sau UseRouting và trước Auth)
+app.UseCors("AllowReactApp");
+
+// Bắt buộc phải có theo thứ tự này: Authentication -> Authorization
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ==================== ROUTING (PHẢI THEO THỨ TỰ NÀY) ====================
+// 5. Routing
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapControllers();     // ← DÒNG NÀY RẤT QUAN TRỌNG (cho API)
+app.MapControllers();
 
 app.Run();

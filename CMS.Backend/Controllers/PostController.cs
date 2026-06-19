@@ -1,6 +1,7 @@
-﻿using CMS.Data;
+using CMS.Data;
 using CMS.Data.Entitis;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,10 +11,12 @@ namespace CMS.Backend.Controllers
     public class PostController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _env;
 
-        public PostController(ApplicationDbContext context)
+        public PostController(ApplicationDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
 
         // INDEX
@@ -45,19 +48,20 @@ namespace CMS.Backend.Controllers
             return View();
         }
 
-        // ==================== CREATE POST - ĐÃ SỬA UPLOAD ẢNH ====================
+        // CREATE POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Post model, IFormFile? ImageFile)
         {
             ModelState.Remove("Category");
+            ModelState.Remove("ImageUrl");
 
             if (ModelState.IsValid)
             {
-                // XỬ LÝ UPLOAD ẢNH
+                // XỬ LÝ UPLOAD ẢNH TỪ MÁY TÍNH
                 if (ImageFile != null && ImageFile.Length > 0)
                 {
-                    var uploadsFolder = Path.Combine("wwwroot", "images", "posts");
+                    var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "posts");
                     Directory.CreateDirectory(uploadsFolder);
 
                     var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
@@ -94,12 +98,13 @@ namespace CMS.Backend.Controllers
             return View(post);
         }
 
-        // ==================== EDIT POST - ĐÃ SỬA UPLOAD ẢNH ====================
+        // EDIT POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Post model, IFormFile? ImageFile)
         {
             ModelState.Remove("Category");
+            ModelState.Remove("ImageUrl");
 
             if (!ModelState.IsValid)
             {
@@ -113,15 +118,15 @@ namespace CMS.Backend.Controllers
                 return NotFound();
             }
 
-            // Cập nhật thông tin
+            // Cập nhật thông tin cơ bản
             postInDb.Title = model.Title;
             postInDb.Content = model.Content;
             postInDb.CategoryId = model.CategoryId;
 
-            // Xử lý upload ảnh mới (nếu có)
+            // Xử lý upload ảnh mới từ máy tính (nếu có)
             if (ImageFile != null && ImageFile.Length > 0)
             {
-                var uploadsFolder = Path.Combine("wwwroot", "images", "posts");
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "posts");
                 Directory.CreateDirectory(uploadsFolder);
 
                 var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
@@ -134,6 +139,7 @@ namespace CMS.Backend.Controllers
 
                 postInDb.ImageUrl = "/images/posts/" + uniqueFileName;
             }
+            // Nếu không chọn file mới → giữ nguyên ảnh cũ trong DB
 
             await _context.SaveChangesAsync();
             TempData["Success"] = "Cập nhật bài viết thành công!";
