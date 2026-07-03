@@ -40,6 +40,10 @@
                                     <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
                                     <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
                                 </div>
+                                
+                                <div class="text-end mt-2 mb-4">
+                                    <a href="#" onclick="alert('Tính năng quên mật khẩu qua OTP hiện đang được ưu tiên xử lý trên giao diện Website (React) hoặc thông qua API (/api/auth/forgot-password). Vui lòng dùng ứng dụng React để khôi phục.'); return false;" class="text-danger small text-decoration-none fw-bold">Quên mật khẩu?</a>
+                                </div>
                             </div>
 
                             @if (TempData["SuccessMessage"] != null)

@@ -48,8 +48,8 @@
                 </div>
                 <div class="col-sm-6 text-end">
                     <h4 class="fw-bold">Mã Đơn: #@Model.Id</h4>
-                    <span class="badge @(Model.Status == 0 ? "bg-warning" : Model.Status == 1 ? "bg-success" : Model.Status == 2 ? "bg-info" : "bg-danger") fs-6 mt-2">
-                        @(Model.Status == 0 ? "Chờ xử lý" : Model.Status == 1 ? "Đã thanh toán (VNPay)" : Model.Status == 2 ? "Đang giao hàng" : "Đã hủy")
+                    <span class="badge @(Model.Status == 0 ? "bg-warning text-dark" : Model.Status == 1 ? "bg-info text-dark" : Model.Status == 2 ? "bg-primary" : Model.Status == 3 ? "bg-success" : "bg-danger") fs-6 mt-2">
+                        @(Model.Status == 0 ? "Chờ duyệt" : Model.Status == 1 ? "Đã thanh toán" : Model.Status == 2 ? "Đang giao" : Model.Status == 3 ? "Hoàn thành" : "Đã hủy")
                     </span>
                 </div>
             </div>
@@ -86,7 +86,17 @@
                                 <tr>
                                     <td class="text-center">@index</td>
                                     <td>
-                                        <p class="fw-bold mb-0">@item.Product?.Name</p>
+                                        <div class="d-flex align-items-center">
+                                            @if (item.Product != null && !string.IsNullOrEmpty(item.Product.ImageUrl))
+                                            {
+                                                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="width: 45px; height: 45px; object-fit: cover; border-radius: 4px; margin-right: 12px;" onerror="this.src='/images/default-product.png'" />
+                                            }
+                                            else
+                                            {
+                                                <img src="/images/default-product.png" alt="No image" style="width: 45px; height: 45px; object-fit: cover; border-radius: 4px; margin-right: 12px;" />
+                                            }
+                                            <p class="fw-bold mb-0">@(item.Product != null ? item.Product.Name : $"Sản phẩm đã xóa (ID: {item.ProductId})")</p>
+                                        </div>
                                     </td>
                                     <td class="text-end">@item.UnitPrice.ToString("N0") đ</td>
                                     <td class="text-center">@item.Quantity</td>

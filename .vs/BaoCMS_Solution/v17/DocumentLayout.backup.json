@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\categoryproductscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\controllers\\categoryproductscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\api\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\controllers\\api\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\categoryproductscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\controllers\\categoryproductscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -181,10 +185,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|solutionrelative:cms.backend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{452238F5-CCA1-4D24-B28C-7AE626E1C6F8}|CMS.Backend\\CMS.Backend.csproj|d:\\asp.net\\legiabao\\asp.net\\cms.backend\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -425,12 +425,12 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedHeight": 352,
+          "DockedHeight": 233,
           "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "AuthForm.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\auth\\AuthForm.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\auth\\AuthForm.jsx",
@@ -442,32 +442,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "LatestBlog.jsx",
-              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
-              "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
-              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
-              "RelativeToolTip": "cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
-              "ViewState": "AgIAABYAAAAAAAAAAAAAwC4AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-06-12T06:54:14.428Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "OrdersController.cs",
-              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\OrdersController.cs",
-              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\OrdersController.cs",
-              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\OrdersController.cs",
-              "RelativeToolTip": "CMS.Backend\\Controllers\\OrdersController.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAcwDIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-05T06:59:08.045Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "ProductsController.cs",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\ProductsController.cs",
               "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\ProductsController.cs",
@@ -475,8 +450,7 @@
               "RelativeToolTip": "CMS.Backend\\Controllers\\ProductsController.cs",
               "ViewState": "AgIAAGQAAAAAAAAAAAAkwI0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-05T06:53:03.743Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-05T06:53:03.743Z"
             },
             {
               "$type": "Document",
@@ -486,14 +460,14 @@
               "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\API\\ProductsController.cs",
               "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\API\\ProductsController.cs",
               "RelativeToolTip": "CMS.Backend\\Controllers\\API\\ProductsController.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAswCMAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAAAJgAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-05T07:10:46.546Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\index.jsx",
@@ -505,7 +479,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "HeroBanner.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\HeroBanner.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\HeroBanner.jsx",
@@ -517,20 +491,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CategoryProductsController.cs",
-              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\CategoryProductsController.cs",
-              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\CategoryProductsController.cs",
-              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\CategoryProductsController.cs",
-              "RelativeToolTip": "CMS.Backend\\Controllers\\CategoryProductsController.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAcwBcAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-05T06:58:24.629Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "_LayoutAdmin.cshtml",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Views\\Shared\\_LayoutAdmin.cshtml",
               "RelativeDocumentMoniker": "CMS.Backend\\Views\\Shared\\_LayoutAdmin.cshtml",
@@ -538,12 +499,11 @@
               "RelativeToolTip": "CMS.Backend\\Views\\Shared\\_LayoutAdmin.cshtml",
               "ViewState": "AgIAAG8AAAAAAAAAAAAgwHUAAABoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-29T02:28:48.763Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-29T02:28:48.763Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\appsettings.json",
               "RelativeDocumentMoniker": "CMS.Backend\\appsettings.json",
@@ -555,7 +515,56 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 0,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "CMS.Backend\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAswBgAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T08:59:26.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "LatestBlog.jsx",
+              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
+              "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
+              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
+              "RelativeToolTip": "cms.frontend\\src\\pages\\home\\LatestBlog.jsx",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAwC4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-12T06:54:14.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CategoryProductsController.cs",
+              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\CategoryProductsController.cs",
+              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\CategoryProductsController.cs",
+              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\CategoryProductsController.cs",
+              "RelativeToolTip": "CMS.Backend\\Controllers\\CategoryProductsController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAcwA8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T06:58:24.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OrdersController.cs",
+              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\OrdersController.cs",
+              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\OrdersController.cs",
+              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\OrdersController.cs",
+              "RelativeToolTip": "CMS.Backend\\Controllers\\OrdersController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAcwDIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T06:59:08.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "ApplicationDbContext.cs",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Data\\ApplicationDbContext.cs",
               "RelativeDocumentMoniker": "CMS.Data\\ApplicationDbContext.cs",
@@ -567,7 +576,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "CategoryMenu.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\CategoryMenu.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\CategoryMenu.jsx",
@@ -579,7 +588,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\appsettings.Development.json",
               "RelativeDocumentMoniker": "CMS.Backend\\appsettings.Development.json",
@@ -587,12 +596,11 @@
               "RelativeToolTip": "CMS.Backend\\appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-22T06:29:53.917Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-22T06:29:53.917Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Program.cs",
               "RelativeDocumentMoniker": "CMS.Backend\\Program.cs",
@@ -604,7 +612,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "ProductGrid.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\home\\ProductGrid.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\home\\ProductGrid.jsx",
@@ -616,7 +624,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "ProductInfo.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\product-detail\\ProductInfo.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\product-detail\\ProductInfo.jsx",
@@ -628,7 +636,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ProductList.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\shop\\ProductList.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\shop\\ProductList.jsx",
@@ -640,7 +648,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "LoadingOrEmpty.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\shop\\LoadingOrEmpty.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\shop\\LoadingOrEmpty.jsx",
@@ -652,7 +660,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "ShopSidebar.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\shop\\ShopSidebar.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\shop\\ShopSidebar.jsx",
@@ -664,7 +672,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "ShopHeader.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\shop\\ShopHeader.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\shop\\ShopHeader.jsx",
@@ -676,7 +684,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\shop\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\shop\\index.jsx",
@@ -688,7 +696,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "Footer.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\components\\Footer.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\components\\Footer.jsx",
@@ -700,7 +708,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "Header.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\components\\Header.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\components\\Header.jsx",
@@ -712,7 +720,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\blog-detail\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\blog-detail\\index.jsx",
@@ -724,7 +732,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "ProductCard.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\components\\ProductCard.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\components\\ProductCard.jsx",
@@ -736,7 +744,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "axiosClient.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\api\\axiosClient.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\api\\axiosClient.js",
@@ -748,7 +756,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "index.css",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\index.css",
               "RelativeDocumentMoniker": "cms.frontend\\src\\index.css",
@@ -760,7 +768,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "index.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\index.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\index.js",
@@ -772,7 +780,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "PostCard.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\components\\PostCard.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\components\\PostCard.jsx",
@@ -784,7 +792,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "BlogSidebar.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\blog\\BlogSidebar.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\blog\\BlogSidebar.jsx",
@@ -796,7 +804,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "BlogDetail.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\blog\\BlogDetail.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\blog\\BlogDetail.jsx",
@@ -808,7 +816,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\blog\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\blog\\index.jsx",
@@ -820,7 +828,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "App.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\App.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\App.js",
@@ -832,7 +840,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "AuthContext.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\context\\AuthContext.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\context\\AuthContext.js",
@@ -844,7 +852,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 35,
               "Title": "CartContext.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\context\\CartContext.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\context\\CartContext.js",
@@ -856,7 +864,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 36,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\product-detail\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\product-detail\\index.jsx",
@@ -868,7 +876,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 37,
               "Title": "orderService.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\services\\orderService.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\services\\orderService.js",
@@ -880,7 +888,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "blogService.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\services\\blogService.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\services\\blogService.js",
@@ -892,7 +900,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "productService.js",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\services\\productService.js",
               "RelativeDocumentMoniker": "cms.frontend\\src\\services\\productService.js",
@@ -904,7 +912,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\checkout\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\checkout\\index.jsx",
@@ -916,7 +924,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "CartTable.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\cart\\CartTable.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\cart\\CartTable.jsx",
@@ -928,7 +936,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "index.jsx",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\pages\\cart\\index.jsx",
               "RelativeDocumentMoniker": "cms.frontend\\src\\pages\\cart\\index.jsx",
@@ -940,7 +948,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": ".env",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\cms.frontend\\src\\.env",
               "RelativeDocumentMoniker": "cms.frontend\\src\\.env",
@@ -952,7 +960,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "Login.cshtml",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "CMS.Backend\\Views\\Account\\Login.cshtml",
@@ -964,7 +972,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\AccountController.cs",
@@ -985,18 +993,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-05-29T07:44:24.819Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "CMS.Backend\\Controllers\\HomeController.cs",
-              "ToolTip": "D:\\ASP.NET\\LeGiaBao\\ASP.NET\\CMS.Backend\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "CMS.Backend\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwCoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T08:59:26.837Z"
             },
             {
               "$type": "Document",

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CMS.Data;
 using System.Linq;
@@ -16,6 +16,7 @@ namespace CMS.Backend.Controllers
         {
             var query = _context.OrderDetails
                                 .Include(od => od.Order) // Lấy thông tin đơn hàng
+                                .Include(od => od.Product) // Lấy thông tin sản phẩm
                                 .AsQueryable();
 
             if (orderId.HasValue)

@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.Post
+@model CMS.Data.Entitis.Post
 
 @{
     ViewData["Title"] = Model?.Title ?? "Chi tiết bài viết";
@@ -33,10 +33,19 @@
             </div>
         }
 
-        <div class="content-body text-secondary lh-lg fs-5 text-justify mt-4" style="white-space: pre-line;">
-            @Model.Content
+        <div class="content-body text-secondary lh-lg fs-5 text-justify mt-4 post-content">
+            @Html.Raw(Model.Content)
         </div>
     </article>
+
+    <style>
+        .post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
 
     <div class="mt-5 p-4 bg-light rounded border-start border-primary border-4 shadow-sm">
         <h5 class="fw-bold text-primary">Thông tin bản quyền</h5>

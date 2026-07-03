@@ -109,5 +109,20 @@ namespace CMS.Backend.Controllers
             TempData["Success"] = "Cập nhật danh mục thành công!";
             return RedirectToAction(nameof(Index));
         }
+
+        // 6. POST: Xử lý xóa danh mục
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var category = await _context.CategoryProducts.FindAsync(id);
+            if (category != null)
+            {
+                _context.CategoryProducts.Remove(category);
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Xóa danh mục thành công!";
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

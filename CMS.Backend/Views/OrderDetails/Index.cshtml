@@ -1,4 +1,4 @@
-﻿@model IEnumerable<CMS.Data.Entitis.OrderDetail>
+@model IEnumerable<CMS.Data.Entitis.OrderDetail>
 
 @{
     ViewData["Title"] = "Chi tiết đơn hàng";
@@ -26,7 +26,26 @@
                     <tr>
                         <td>@item.Id</td>
                         <td>@item.OrderId</td>
-                        <td>@item.ProductId</td>
+                        <td>
+                            @if (item.Product != null)
+                            {
+                                <div class="d-flex align-items-center">
+                                    @if (!string.IsNullOrEmpty(item.Product.ImageUrl))
+                                    {
+                                        <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 10px;" onerror="this.src='/images/default-product.png'" />
+                                    }
+                                    else
+                                    {
+                                        <img src="/images/default-product.png" alt="No image" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 10px;" />
+                                    }
+                                    <span class="fw-bold">@item.Product.Name</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-danger fst-italic">Sản phẩm bị xóa (ID: @item.ProductId)</span>
+                            }
+                        </td>
                         <td>@item.Quantity</td>
                         <td>@item.UnitPrice.ToString("N0") VNĐ</td>
                         <td>@((item.Quantity * item.UnitPrice).ToString("N0")) VNĐ</td>

@@ -16,7 +16,7 @@ const PostCard = ({ post = {} }) => {
             <div className="overflow-hidden" style={{ height: '200px' }}>
                 <img
                     // Ưu tiên dùng post.image, nếu rỗng thì dùng placeholder
-                    src={post.imageUrl ? (post.imageUrl.startsWith('http') ? post.imageUrl : `https://localhost:7130${post.imageUrl}`) : placeholderImage}
+                    src={post.imageUrl ? (post.imageUrl.startsWith('http') ? post.imageUrl : `${process.env.REACT_APP_IMAGE_BASE_URL || 'https://localhost:7130'}${post.imageUrl}`) : placeholderImage}
                     onError={handleImageError} // Tự động đổi sang ảnh mặc định nếu URL bị hỏng
                     className="card-img-top w-100 h-100"
                     style={{ objectFit: 'cover' }}

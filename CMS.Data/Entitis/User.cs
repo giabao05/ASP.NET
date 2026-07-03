@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Sinh viên: Lê Gia Bảo
  * Mã sinh viên: 2123110193
  * Lớp: CCQ2311F
@@ -23,6 +23,8 @@ namespace CMS.Data.Entitis
         public string PasswordHash { get; set; }
 
         public string FullName { get; set; }
+
+        public string AvatarUrl { get; set; }
 
         public string Role { get; set; } // Quản trị viên hoặc Biên tập viên
 

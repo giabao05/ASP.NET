@@ -1,10 +1,22 @@
-﻿body {
+:root {
+  --neon-red: #d32f2f;
+  --neon-red-glow: rgba(211, 47, 47, 0.6);
+  --dark-bg: #0f1015;
+  --dark-surface: #1a1c23;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg-light: rgba(255, 255, 255, 0.6);
+  --rgb-glow: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+}
+
+body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f6f9;
 }
 
 code {
@@ -14,4 +26,43 @@ code {
 .btn-lg:active {
     transform: scale(0.98); /* Nút thu nhỏ lại 2% khi nhấn */
     transition: transform 0.1s;
+}
+
+/* CSS định dạng nội dung CKEditor trong BlogDetail */
+.blog-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.blog-content figure.image {
+    text-align: center;
+    margin: 20px auto;
+}
+
+.blog-content figure.image figcaption {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.blog-content h2, .blog-content h3, .blog-content h4 {
+    color: #2c3e50;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.blog-content p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.blog-content ul, .blog-content ol {
+    margin-bottom: 20px;
+    padding-left: 30px;
 }

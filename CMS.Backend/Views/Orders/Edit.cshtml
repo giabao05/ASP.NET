@@ -1,4 +1,4 @@
-﻿@model CMS.Data.Entitis.Order
+@model CMS.Data.Entitis.Order
 
 @{
     ViewData["Title"] = "Chỉnh sửa đơn hàng";
@@ -26,8 +26,11 @@
             <label class="form-label">Trạng thái</label>
             <select asp-for="Status" class="form-control">
                 <option value="0">Chờ duyệt</option>
-                <option value="1">Đang giao</option>
-                <option value="2">Đã xong</option>
+                <option value="5">Chờ thanh toán VNPay</option>
+                <option value="1">Đã thanh toán</option>
+                <option value="2">Đang giao</option>
+                <option value="3">Hoàn thành</option>
+                <option value="4">Đã hủy</option>
             </select>
         </div>
 

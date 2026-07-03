@@ -46,6 +46,9 @@ namespace CMS.Backend.Controllers
                 return View(model);
             }
 
+            model.AvatarUrl = "";
+            ModelState.Remove("AvatarUrl");
+
             if (ModelState.IsValid)
             {
                 // Mã hóa mật khẩu trước khi lưu vào CSDL
@@ -92,6 +95,13 @@ namespace CMS.Backend.Controllers
 
             // Loại bỏ lỗi validation cho PasswordHash vì chúng ta đã tự xử lý
             ModelState.Remove("PasswordHash");
+
+            // Bảo toàn AvatarUrl cũ và loại bỏ lỗi validation của thuộc tính này
+            model.AvatarUrl = existingUser.AvatarUrl ?? "";
+            ModelState.Remove("AvatarUrl");
+            
+            // Loại bỏ lỗi validation cho NewPassword vì tham số này có thể rỗng
+            ModelState.Remove("NewPassword");
 
             if (ModelState.IsValid)
             {

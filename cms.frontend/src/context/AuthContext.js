@@ -23,8 +23,15 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('jwt_token');
     };
 
+    // Hàm cập nhật riêng thông tin user (khi đổi tên)
+    const updateUser = (newData) => {
+        const updatedUser = { ...user, ...newData };
+        setUser(updatedUser);
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+    };
+
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, login, logout, updateUser }}>
             {children}
         </AuthContext.Provider>
     );

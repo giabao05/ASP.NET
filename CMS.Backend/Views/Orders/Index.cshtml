@@ -2,65 +2,193 @@
 
 @{
     ViewData["Title"] = "Quản lý đơn hàng";
+    int currentStatus = ViewBag.CurrentStatus != null ? (int)ViewBag.CurrentStatus : -1;
+    string currentSearch = ViewBag.CurrentSearch as string ?? "";
 }
 
-<div class="container mt-4">
-    <h1 class="mb-4">Danh sách đơn hàng</h1>
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-cart-check-fill text-primary me-2"></i>Quản lý Đơn hàng</h2>
+    </div>
 
-    <table class="table table-hover table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Khách hàng</th>
-                <th>Ngày đặt</th>
-                <th>Trạng thái</th>
-                <th>Ghi chú</th>
-                <th class="text-center">Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.Id</td>
-                        <td>@(item.Customer?.FullName ?? "Khách lẻ")</td>
-                        <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
-                        <td>
-                            @switch (item.Status)
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Search and Filter Bar -->
+    <div class="card shadow-sm border-0 mb-4 bg-light">
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control border-primary" placeholder="Nhập Mã đơn, Tên KH, Số điện thoại..." value="@currentSearch">
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select border-primary">
+                        <option value="-1" selected="@(currentStatus == -1)">-- Tất cả trạng thái --</option>
+                        <option value="0" selected="@(currentStatus == 0)">Chờ duyệt</option>
+                        <option value="5" selected="@(currentStatus == 5)">Chờ thanh toán VNPay</option>
+                        <option value="1" selected="@(currentStatus == 1)">Đã thanh toán</option>
+                        <option value="2" selected="@(currentStatus == 2)">Đang giao</option>
+                        <option value="3" selected="@(currentStatus == 3)">Hoàn thành</option>
+                        <option value="4" selected="@(currentStatus == 4)">Đã hủy</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i> Tìm kiếm</button>
+                </div>
+                <div class="col-md-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100"><i class="bi bi-arrow-clockwise me-1"></i> Làm mới</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Status Tabs -->
+    <ul class="nav nav-tabs mb-4" id="orderTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == -1 ? "active fw-bold text-primary" : "text-secondary")" href="?status=-1&search=@currentSearch">Tất cả</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 0 ? "active fw-bold text-warning" : "text-secondary")" href="?status=0&search=@currentSearch">Chờ duyệt <span class="badge bg-warning text-dark ms-1">@Model.Count(x => x.Status == 0)</span></a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 5 ? "active fw-bold text-secondary" : "text-secondary")" href="?status=5&search=@currentSearch">Chờ VNPay</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 1 ? "active fw-bold text-info" : "text-secondary")" href="?status=1&search=@currentSearch">Đã thanh toán <span class="badge bg-info text-dark ms-1">@Model.Count(x => x.Status == 1)</span></a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 2 ? "active fw-bold text-primary" : "text-secondary")" href="?status=2&search=@currentSearch">Đang giao <span class="badge bg-primary ms-1">@Model.Count(x => x.Status == 2)</span></a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 3 ? "active fw-bold text-success" : "text-secondary")" href="?status=3&search=@currentSearch">Hoàn thành</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link @(currentStatus == 4 ? "active fw-bold text-danger" : "text-secondary")" href="?status=4&search=@currentSearch">Đã hủy</a>
+        </li>
+    </ul>
+
+    <!-- Order Table -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">Mã Đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác nhanh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
                             {
-                                case 0:
-                                    <span class="badge bg-warning text-dark">Chờ duyệt</span>
-                                    break;
-                                case 1:
-
-                                    <span class="badge bg-primary">Đang giao</span>
-                                    break;
-                                case 2:
-
-                                    <span class="badge bg-success">Đã xong</span>
-                                    break;
-                                default:
-
-                                    <span class="badge bg-secondary">Khác</span>
-                                    break;
+                                var total = item.OrderDetails?.Sum(od => od.Quantity * od.UnitPrice) ?? 0;
+                                
+                                <tr>
+                                    <td class="ps-4 fw-bold text-primary">#@item.Id</td>
+                                    <td>
+                                        <div class="fw-bold">@(item.Customer?.FullName ?? "Khách lẻ")</div>
+                                        <div class="small text-muted"><i class="bi bi-telephone-fill me-1"></i>@(item.Customer?.Phone ?? "N/A")</div>
+                                    </td>
+                                    <td>
+                                        <div>@item.OrderDate.ToString("dd/MM/yyyy")</div>
+                                        <div class="small text-muted">@item.OrderDate.ToString("HH:mm")</div>
+                                    </td>
+                                    <td class="fw-bold text-danger">
+                                        @total.ToString("N0") đ
+                                    </td>
+                                    <td>
+                                        @switch (item.Status)
+                                        {
+                                            case 0:
+                                                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="bi bi-hourglass-split me-1"></i> Chờ duyệt</span>
+                                                break;
+                                            case 1:
+                                                <span class="badge bg-info text-dark px-3 py-2 rounded-pill"><i class="bi bi-check-circle me-1"></i> Đã thanh toán</span>
+                                                break;
+                                            case 2:
+                                                <span class="badge bg-primary px-3 py-2 rounded-pill"><i class="bi bi-truck me-1"></i> Đang giao</span>
+                                                break;
+                                            case 3:
+                                                <span class="badge bg-success px-3 py-2 rounded-pill"><i class="bi bi-check-circle-fill me-1"></i> Hoàn thành</span>
+                                                break;
+                                            case 4:
+                                                <span class="badge bg-danger px-3 py-2 rounded-pill"><i class="bi bi-x-circle-fill me-1"></i> Đã hủy</span>
+                                                break;
+                                            case 5:
+                                                <span class="badge bg-secondary px-3 py-2 rounded-pill"><i class="bi bi-wallet2 me-1"></i> Chờ VNPay</span>
+                                                break;
+                                            default:
+                                                <span class="badge bg-secondary px-3 py-2 rounded-pill">Không rõ</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="Xem chi tiết"><i class="bi bi-eye"></i></a>
+                                            
+                                            <form method="post" asp-action="QuickUpdateStatus" class="d-inline">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                
+                                                @if (item.Status == 0) // Chờ duyệt -> Duyệt đơn
+                                                {
+                                                    <input type="hidden" name="newStatus" value="2" />
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Duyệt đơn và chuyển sang Đang giao"><i class="bi bi-check2-all"></i> Duyệt đơn</button>
+                                                }
+                                                else if (item.Status == 1) // Đã thanh toán -> Đang giao
+                                                {
+                                                    <input type="hidden" name="newStatus" value="2" />
+                                                    <button type="submit" class="btn btn-sm btn-primary" title="Chuyển sang Đang giao"><i class="bi bi-truck"></i> Giao hàng</button>
+                                                }
+                                                else if (item.Status == 2) // Đang giao -> Hoàn thành
+                                                {
+                                                    <input type="hidden" name="newStatus" value="3" />
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Xác nhận hoàn thành"><i class="bi bi-flag-fill"></i> Hoàn thành</button>
+                                                }
+                                            </form>
+                                            
+                                            @if (item.Status != 3 && item.Status != 4)
+                                            {
+                                                <form method="post" asp-action="QuickUpdateStatus" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');">
+                                                    <input type="hidden" name="id" value="@item.Id" />
+                                                    <input type="hidden" name="newStatus" value="4" />
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="Hủy đơn hàng"><i class="bi bi-x-lg"></i></button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
                             }
-                        </td>
-                        <td>@item.Notes</td>
-                        <td class="text-center">
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info me-1" title="Xem chi tiết & In Hóa đơn"><i class="bi bi-printer"></i> In HĐ</a>
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Cập nhật trạng thái">Sửa</a>
-                        </td>
-                    </tr>
-                }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="6" class="text-center">Không có đơn hàng nào được tìm thấy.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-5">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/11329/11329074.png" alt="No orders" style="width: 100px; opacity: 0.5" class="mb-3">
+                                    <h5 class="text-muted">Không tìm thấy đơn hàng nào.</h5>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>

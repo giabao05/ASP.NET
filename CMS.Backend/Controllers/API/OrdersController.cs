@@ -5,6 +5,8 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System.IO;
+using System.Net.Mail;
 
 namespace CMS.Backend.Controllers.API
 {
@@ -13,10 +15,12 @@ namespace CMS.Backend.Controllers.API
     public class OrdersApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly IConfiguration _configuration;
 
-        public OrdersApiController(ApplicationDbContext context)
+        public OrdersApiController(ApplicationDbContext context, IConfiguration configuration)
         {
             _context = context;
+            _configuration = configuration;
         }
 
         // 1. GET: api/Orders - Lấy tất cả đơn hàng kèm thông tin khách hàng
@@ -36,11 +40,27 @@ namespace CMS.Backend.Controllers.API
         {
             var order = _context.Orders
                 .Include(o => o.Customer)
-                .Include(o => o.OrderDetails)
+                .Include(o => o.OrderDetails).ThenInclude(od => od.Product)
                 .FirstOrDefault(o => o.Id == id);
 
             if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng." });
             return Ok(order);
+        }
+
+        // 2.5 GET: api/Orders/my-orders?email={email} - Lấy danh sách đơn hàng của một user
+        [HttpGet("my-orders")]
+        public IActionResult GetMyOrders([FromQuery] string email)
+        {
+            if (string.IsNullOrEmpty(email)) return BadRequest("Vui lòng cung cấp email.");
+
+            var orders = _context.Orders
+                .Include(o => o.Customer)
+                .Include(o => o.OrderDetails).ThenInclude(od => od.Product)
+                .Where(o => o.Customer.Email == email)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            return Ok(orders);
         }
 
         // DTO nhận từ Frontend React
@@ -84,15 +104,23 @@ namespace CMS.Backend.Controllers.API
                         Password = "default123" // Mật khẩu mặc định cho khách vãng lai
                     };
                     _context.Customers.Add(customer);
-                    _context.SaveChanges();
                 }
+                else
+                {
+                    // Cập nhật thông tin mới nhất từ form checkout
+                    customer.FullName = request.CustomerFullName;
+                    customer.Phone = request.CustomerPhone;
+                    customer.Address = request.CustomerAddress;
+                    _context.Customers.Update(customer);
+                }
+                _context.SaveChanges();
 
                 // Tạo đơn hàng
                 var order = new Order
                 {
                     CustomerId = customer.Id,
                     OrderDate = System.DateTime.Now,
-                    Status = 0, // Chờ duyệt
+                    Status = request.PaymentMethod == "VNPAY" ? 5 : 0, // 0: Chờ duyệt (COD), 5: Chờ thanh toán (VNPAY)
                     Notes = request.Notes
                 };
                 _context.Orders.Add(order);
@@ -111,8 +139,19 @@ namespace CMS.Backend.Controllers.API
                     };
                     totalAmount += (item.Quantity * item.UnitPrice);
                     _context.OrderDetails.Add(detail);
+
+                    // Trừ số lượng tồn kho
+                    var product = _context.Products.Find(item.ProductId);
+                    if (product != null)
+                    {
+                        product.StockQuantity -= item.Quantity;
+                        if (product.StockQuantity < 0) product.StockQuantity = 0;
+                    }
                 }
                 _context.SaveChanges();
+
+                // Gửi email xác nhận
+                SendOrderConfirmationEmail(order, customer, totalAmount, request.PaymentMethod);
 
                 if (request.PaymentMethod == "VNPAY")
                 {
@@ -121,11 +160,65 @@ namespace CMS.Backend.Controllers.API
                     return Ok(new { message = "Đang chuyển hướng tới VNPay...", orderId = order.Id, vnpayUrl = vnpayUrl });
                 }
 
-                return Ok(new { message = "Đặt hàng thành công!", orderId = order.Id });
+                return Ok(new { message = "Đặt hàng thành công! Đã gửi email xác nhận.", orderId = order.Id });
             }
             catch (Exception ex)
             {
                 return StatusCode(500, new { message = "Lỗi khi tạo đơn hàng: " + ex.Message });
+            }
+        }
+
+        private void SendOrderConfirmationEmail(Order order, Customer customer, decimal totalAmount, string paymentMethod)
+        {
+            try
+            {
+                var emailSettings = _configuration.GetSection("EmailSettings");
+                string senderEmail = emailSettings["SenderEmail"];
+                string senderPassword = emailSettings["SenderPassword"];
+                string senderName = emailSettings["SenderName"];
+                string smtpServer = emailSettings["SmtpServer"];
+                int smtpPort = int.Parse(emailSettings["SmtpPort"] ?? "587");
+
+                // Nếu chưa cấu hình email trong appsettings, bỏ qua việc gửi
+                if (string.IsNullOrEmpty(senderEmail) || senderEmail == "YOUR_GMAIL_HERE@gmail.com")
+                {
+                    Console.WriteLine("Vui long cau hinh EmailSettings trong appsettings.json de gui email that.");
+                    return;
+                }
+
+                var mailMessage = new MailMessage();
+                mailMessage.From = new MailAddress(senderEmail, senderName);
+                mailMessage.To.Add(customer.Email);
+                
+                // Bạn có thể thêm email của chính bạn vào BCC để nhận được bản sao mỗi khi có đơn hàng
+                mailMessage.Bcc.Add(senderEmail);
+
+                mailMessage.Subject = $"Xac nhan don hang #{order.Id} tu BaoCMS";
+                
+                string body = $"Xin chao {customer.FullName},\n\n" +
+                              $"Cam on ban da dat hang tai BaoCMS.\n\n" +
+                              $"Ma don hang: #{order.Id}\n" +
+                              $"Tong tien: {totalAmount:N0} VND\n" +
+                              $"Phuong thuc thanh toan: {paymentMethod}\n\n" +
+                              $"Dia chi giao hang: {customer.Address}\n" +
+                              $"So dien thoai: {customer.Phone}\n\n" +
+                              "Chung toi se som xu ly va giao hang cho ban.\n\n" +
+                              "Tran trong,\nBaoCMS Team.";
+
+                mailMessage.Body = body;
+                mailMessage.IsBodyHtml = false;
+                mailMessage.BodyEncoding = System.Text.Encoding.UTF8;
+
+                using (var smtpClient = new SmtpClient(smtpServer, smtpPort))
+                {
+                    smtpClient.Credentials = new System.Net.NetworkCredential(senderEmail, senderPassword);
+                    smtpClient.EnableSsl = true;
+                    smtpClient.Send(mailMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loi gui email: " + ex.Message);
             }
         }
 

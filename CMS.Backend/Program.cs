@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Text.Json.Serialization;
 using CMS.Backend;
+using CMS.Backend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -14,6 +15,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // 2. Cấu hình Authentication chạy song song Cookie và JWT
+builder.Services.AddMemoryCache(); // Thêm bộ nhớ đệm cho OTP
+builder.Services.AddScoped<IEmailService, EmailService>(); // Đăng ký EmailService
+
 builder.Services.AddAuthentication(options =>
 {
     // Đặt mặc định là Cookie cho các Controller giao diện web (Admin)
@@ -65,7 +69,10 @@ builder.Services.AddCors(options =>
 builder.Services.AddAntiforgery(o => o.HeaderName = "XSRF-TOKEN");
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.CustomSchemaIds(type => type.FullName);
+});
 
 var app = builder.Build();
 

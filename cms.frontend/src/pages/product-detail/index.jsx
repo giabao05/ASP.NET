@@ -24,22 +24,16 @@ const ProductDetail = () => {
     if (!product) return <div className="text-center py-5">Đang tải sản phẩm...</div>;
 
     return (
-        <div>
+        <div style={{ 
+            backgroundColor: '#0f0f11',
+            backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+            minHeight: '100vh', 
+            color: '#fff' 
+        }}>
             <Header />
-            <div className="container py-5">
+            <div className="container-fluid py-5" style={{ maxWidth: '1400px' }}>
                 <ProductInfo product={product} />
-
-                {/* Thông số kỹ thuật chi tiết */}
-                <div className="mt-5 border-top pt-4">
-                    <h4>Thông số kỹ thuật</h4>
-                    <table className="table mt-3">
-                        <tbody>
-                            <tr><th>Danh mục</th><td>{product.categoryProduct?.name || "Chưa phân loại"}</td></tr>
-                            <tr><th>Tồn kho</th><td>{product.stockQuantity} sản phẩm</td></tr>
-                            {product.description && <tr><th>Mô tả</th><td>{product.description}</td></tr>}
-                        </tbody>
-                    </table>
-                </div>
             </div>
             <Footer />
         </div>

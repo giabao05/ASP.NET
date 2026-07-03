@@ -52,7 +52,6 @@
                     <a asp-controller="CategoryProducts" asp-action="Index"><i class="bi bi-tags me-2"></i> Danh mục sản phẩm</a>
                     <a asp-controller="Products" asp-action="Index"><i class="bi bi-box-seam me-2"></i> Quản lý Sản phẩm</a>
                     <a asp-controller="Orders" asp-action="Index"><i class="bi bi-cart-check me-2"></i> Quản lý Đơn hàng</a>
-                    <a asp-controller="OrderDetails" asp-action="Index"><i class="bi bi-receipt me-2"></i> Chi tiết đơn hàng</a>
                     <a asp-controller="Customers" asp-action="Index"><i class="bi bi-person-badge me-2"></i> Khách hàng</a>
 
                     @if (User.IsInRole("Admin"))
@@ -71,9 +70,12 @@
                         <span class="badge bg-primary px-3 py-2 fs-6 me-3">MSSV: 2123110193</span>
                         @if (User.Identity.IsAuthenticated)
                         {
+                            var roleClaim = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role);
+                            var roleName = roleClaim != null ? roleClaim.Value : "Unknown";
+
                             <div class="dropdown">
                                 <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                    <i class="bi bi-person-circle"></i> @User.Identity.Name
+                                    <i class="bi bi-person-circle"></i> @User.Identity.Name (@roleName)
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end shadow">
                                     <li>

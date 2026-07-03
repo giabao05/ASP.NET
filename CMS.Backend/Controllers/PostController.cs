@@ -163,5 +163,30 @@ namespace CMS.Backend.Controllers
             }
             return NotFound();
         }
+
+        // UPLOAD IMAGE CHO CKEDITOR
+        [HttpPost]
+        public async Task<IActionResult> UploadImageForCKEditor(IFormFile upload)
+        {
+            if (upload != null && upload.Length > 0)
+            {
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "posts");
+                Directory.CreateDirectory(uploadsFolder);
+
+                var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(upload.FileName);
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await upload.CopyToAsync(stream);
+                }
+
+                var baseUrl = $"{Request.Scheme}://{Request.Host}";
+                var url = $"{baseUrl}/images/posts/{uniqueFileName}";
+                return Json(new { uploaded = 1, fileName = uniqueFileName, url = url });
+            }
+
+            return Json(new { uploaded = 0, error = new { message = "Lỗi khi upload ảnh." } });
+        }
     }
 }

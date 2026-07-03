@@ -19,6 +19,11 @@ import BlogDetail from './pages/blog-detail';
 import Cart from './pages/cart';
 import Checkout from './pages/checkout';
 import AuthForm from './pages/auth/AuthForm';
+import Profile from './pages/profile';
+import FAQ from './pages/support/FAQ';
+import Shipping from './pages/support/Shipping';
+import Warranty from './pages/support/Warranty';
+import Contact from './pages/contact';
 
 function App() {
     return (
@@ -39,9 +44,16 @@ function App() {
                                 <Route path="/checkout" element={<Checkout />} />
                                 <Route path="/vnpay-sandbox" element={<VnPaySandbox />} />
 
-                                {/* Các route xác thực */}
+                                {/* Các route xác thực & tài khoản */}
                                 <Route path="/login" element={<AuthForm isLogin={true} />} />
                                 <Route path="/register" element={<AuthForm isLogin={false} />} />
+                                <Route path="/profile" element={<Profile />} />
+
+                                {/* Các trang hỗ trợ (Footer) */}
+                                <Route path="/faq" element={<FAQ />} />
+                                <Route path="/shipping" element={<Shipping />} />
+                                <Route path="/warranty" element={<Warranty />} />
+                                <Route path="/contact" element={<Contact />} />
                             </Routes>
                         </main>
 

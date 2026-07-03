@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using CMS.Data;
 using CMS.Data.Entitis;
 using System.Linq;
@@ -18,10 +18,16 @@ namespace CMS.Backend.Controllers.API
 
         // 1. Lấy danh sách toàn bộ bài viết
         [HttpGet]
-        public IActionResult GetAll()
+        public IActionResult GetAll([FromQuery] int page = 1, [FromQuery] int limit = 6)
         {
-            var posts = _context.Posts
-                .OrderByDescending(p => p.Id)
+            var query = _context.Posts.OrderByDescending(p => p.Id);
+            
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling(totalItems / (double)limit);
+
+            var posts = query
+                .Skip((page - 1) * limit)
+                .Take(limit)
                 .Select(p => new {
                     p.Id,
                     p.Title,
@@ -31,7 +37,12 @@ namespace CMS.Backend.Controllers.API
                 })
                 .ToList();
 
-            return Ok(posts);
+            return Ok(new {
+                data = posts,
+                totalPages = totalPages,
+                currentPage = page,
+                pageSize = limit
+            });
         }
 
         // 2. Lấy danh sách bài viết theo danh mục (category)

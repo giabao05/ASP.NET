@@ -106,7 +106,8 @@ namespace CMS.Backend.Controllers
                     Username = username,
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
                     FullName = fullName,
-                    Role = "User"
+                    Role = "User",
+                    AvatarUrl = ""
                 };
 
                 _context.Users.Add(newUser);
