@@ -37,6 +37,31 @@ BaoCMS_Solution/
 
 ---
 
+## 🌟 Tính Năng Nổi Bật (Key Features)
+
+Dự án là một hệ thống Ecommerce & CMS hoàn chỉnh, phục vụ cho hai đối tượng chính: Khách hàng mua sắm (Frontend) và Ban Quản Trị (Backend CMS).
+
+### 🛒 Dành cho Khách hàng (Frontend ReactJS)
+- **Giao diện Gaming (Dark Mode):** Thiết kế hiện đại, lấy tông màu tối và hiệu ứng Neon Red làm chủ đạo, đem lại cảm giác cao cấp và chuyên nghiệp.
+- **Tìm kiếm thông minh bằng Hình ảnh (Image Search):** Khách hàng có thể upload một hình ảnh bất kỳ. Hệ thống sẽ sử dụng thuật toán Băm (MD5 Hashing) để so sánh cấu trúc ảnh gốc trên Server và chuyển hướng trực tiếp tới sản phẩm đó nếu khớp.
+- **Giỏ hàng & Thanh toán (Cart & Checkout):** 
+  - Quản lý trạng thái giỏ hàng toàn cục qua `CartContext` & LocalStorage.
+  - Form Thanh toán đặt hàng tích hợp lưu thông tin tự động vào cơ sở dữ liệu.
+- **Hồ sơ cá nhân & Theo dõi Đơn hàng:** Xem lịch sử mua hàng, trạng thái đơn (Đang giao, Chờ duyệt, Hoàn thành), thay đổi Avatar và Địa chỉ giao hàng.
+- **Bảo mật Tài khoản (OTP & JWT):** 
+  - Đăng nhập, Đăng ký bằng JWT Token an toàn.
+  - **Quên mật khẩu & Đổi mật khẩu** gửi mã xác thực (OTP) qua Email thật (SMTP Gmail).
+- **Tin tức & Liên hệ (Blog & Contact):** Đọc tin tức công nghệ đa nền tảng. Trang Liên hệ có tích hợp bản đồ Google Maps tương tác và tự động bắn form vào Email hệ thống.
+
+### 🛡️ Dành cho Quản trị viên (Backend ASP.NET MVC)
+- **Dashboard Thống kê (Bảng Điều Khiển):** Hiển thị tổng quan Doanh thu, số Đơn hàng, Khách hàng, Sản phẩm. Vẽ biểu đồ doanh thu theo tháng trực quan (sử dụng Chart.js) và vinh danh Top 5 Sản phẩm bán chạy nhất.
+- **Quản lý Sản phẩm & Danh mục:** Đầy đủ thao tác Thêm/Xóa/Sửa. Hỗ trợ Upload file hình ảnh sản phẩm vật lý lưu trữ trực tiếp vào Server (`wwwroot/images`).
+- **Quản lý Đơn hàng (Order Management):** Duyệt đơn hàng nhanh, xem chi tiết hóa đơn (Tên khách, sđt, địa chỉ, các món hàng đã mua, tổng tiền) và thay đổi trạng thái giao hàng.
+- **Quản lý Tài khoản (Users/Customers):** Hệ thống phân quyền chặt chẽ bằng Cookie Authentication. Tự động đồng bộ hóa thông tin Khách hàng khi có thành viên mới đăng ký từ Frontend.
+- **RESTful API Backend:** Cung cấp hàng chục API chuẩn REST cho Frontend, được tài liệu hóa rõ ràng qua **Swagger UI**.
+
+---
+
 ## 🛠️ Công nghệ sử dụng xuyên suốt
 
 | Thành phần | Công nghệ | Chi tiết ứng dụng trong dự án |
